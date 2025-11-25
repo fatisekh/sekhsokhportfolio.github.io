@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Galerie d'images</title>
+    <style>
+        
+        body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #706b6b;
+  color: #333;
+  padding-bottom: 60px;
+  padding-top: 80px;
+}
+
+
+      
+        header {
+  background-color: #333;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed; 
+  width: 100%;    
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 60px;
+  margin-right: 10px;
+}
+
+.company-name {
+  font-size: 24px;
+  color: white;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  padding: 13px 25px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: white;
+  color: #007BFF;
+}
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column; 
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;  
+  }
+}
+
+        
+
+        
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+            }
+            to {
+                transform: translateY(-100vh);
+            }
+        }
+
+        .background-text div:nth-child(1) {
+            left: 50%;
+            animation-duration: 35s;
+        }
+        .background-text div:nth-child(2) {
+            left: 20%;
+            animation-duration: 12s;
+        }
+
+        .background-text div:nth-child(3) {
+            left: 40%;
+            animation-duration: 14s;
+        }
+
+        .background-text div:nth-child(4) {
+            left: 60%;
+            animation-duration: 16s;
+        }
+
+        .background-text div:nth-child(5) {
+            left: 80%;
+            animation-duration: 18s;
+        }
+
+        .background-text div:nth-child(6) {
+            left: 10%;
+            animation-duration: 20s;
+        }
+
+        .background-text div:nth-child(7) {
+            left: 30%;
+            animation-duration: 22s;
+        }
+
+        .background-text div:nth-child(8) {
+            left: 50%;
+            animation-duration: 24s;
+        }
+
+        .background-text div:nth-child(9) {
+            left: 70%;
+            animation-duration: 26s;
+        }
+
+        .background-text div:nth-child(10) {
+            left: 90%;
+            animation-duration: 28s;
+        }
+
+        .background-text div:nth-child(11) {
+            left: 45%;
+            animation-duration: 30s;
+        }
+        .background-text div:nth-child(12) {
+            left: 65%;
+            animation-duration: 22s;
+        }
+        .background-text div:nth-child(13) {
+            left: 15%;
+            animation-duration: 20s;
+        }
+        .background-text div:nth-child(14) {
+            left: 85%;
+            animation-duration: 30s;
+        }
+        .background-text div:nth-child(15) {
+            left: 30%;
+            animation-duration: 30s;
+        }
+        .background-text div:nth-child(16) {
+            left: 85%;
+            animation-duration: 30s;
+        }
+        .background-text div:nth-child(17) {
+            left: 65%;
+            animation-duration: 24s;
+        }
+        .background-text div:nth-child(18) {
+            left: 85%;
+            animation-duration: 30s;
+        }
+        .background-text div:nth-child(19) {
+            left: 70%;
+            animation-duration: 15s;
+        }
+        .background-text div:nth-child(20) {
+            left: 95%;
+            animation-duration: 7s;
+        }
+       
+      
+        
+        #image-track {
+            display: flex;
+            gap: 1vmin;
+            position: absolute;
+            left: 0; 
+            top: 50%;
+            transform: translateY(-50%);
+            user-select: none;
+            transition: transform 0.3s ease-out;
+        }
+
+        #image-track > .image {
+            width: 40vmin;
+            height: 56vmin;
+            object-fit: cover;
+            object-position: center center;
+            cursor: pointer;
+            border-radius: 50px;
+            filter: brightness(1.2) contrast(1.2);
+        }
+
+        .arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: black;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            z-index: 1000;
+        }
+
+        .arrow-left {
+            left: 20px;
+        }
+
+        .arrow-right {
+            right: 20px;
+        }
+
+        .arrow:hover {
+            background-color: rgba(255, 255, 255, 1);
+            color: #333;
+        }
+
+        .zoomed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .zoomed img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            z-index: 1;
+            
+        }
+
+        .zoomed:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+            z-index: 0;
+        }
+  
+
+        .close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 40px; 
+    color: white; 
+    cursor: pointer;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.6); 
+    padding: 10px;
+    border-radius: 50%; 
+}
+        footer {
+  background-color: #333;
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+.footer-content p, .footer-content .contact-info, .footer-content .social-icons {
+  margin: 0;
+  padding: 0 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.social-icons {
+  gap: 15px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a span {
+  margin-left: 8px;
+}
+
+.social-icons a:hover {
+  color: #ff69b4; 
+}
+
+.social-icons a img {
+  width: 25px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover img {
+  transform: scale(1.1); 
+}
+.contact-info a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+  color: #ff69b4; 
+}
+.heading{
+    
+    text-align: center;
+    padding-bottom: 15px;
+    color:#fff;
+    text-shadow: 0 5px 10px rgba(0,0,0,.2);
+    font-size: 50px;
+}
+
+@media (max-width: 1024px) {
+    #image-track > .image {
+        width: 60vmin;
+        height: 80vmin;
+    }
+
+    .arrow {
+        font-size: 1.5rem; 
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    #image-track > .image {
+        width: 30vmin;
+        height: 50vmin;
+    }
+
+    .arrow {
+        font-size: 0.5rem; 
+        padding: 8px;
+        background-color: rgba(255, 255, 255, 0.6);
+        border: 2px solid #007BFF;
+    }
+
+    .arrow:hover {
+        background-color: rgba(255, 255, 255, 0.9);
+        color: #007BFF;
+    }
+}
+
+@media (max-width: 480px) {
+    #image-track > .image {
+        width: 40vmin; 
+        height: 60vmin;
+    }
+
+    .arrow {
+        font-size: 0.5rem; 
+        padding: 5px;
+        border: 2px solid #007BFF;
+    }
+
+    .arrow:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+        color: #007BFF;
+    }
+}
+
+.arrow {
+    font-size: 1rem; 
+    padding: 10px; 
+}
+
+
+#image-track {
+    transition: transform 0.3s ease-out; 
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+   
+   
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="Résine Maroc Logo">
+      <span class="company-name">Résine Maroc</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Accueil</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        
+        <li><a href="home.html#contact-us">Contact</a></li>
+
+      </ul>
+    </nav>
+  </header>
+  <h1 class="heading">Galerie</h1>
+    <div id="image-track" data-index="0">
+        <img class="image" src="img/1.jpg" draggable="false" alt="Gallery Image 1" />
+      <img class="image" src="img/2.jpg" draggable="false"alt="Gallery Image 2"  />
+      <img class="image" src="img/3.jpg" draggable="false"alt="Gallery Image 3"  />
+      
+      <img class="image" src="img/5.jpg" draggable="false" alt="Gallery Image 5" />
+      <img class="image" src="img/46.jpg" draggable="false" alt="Gallery Image 46" />
+      <img class="image" src="img/6.jpg" draggable="false" alt="Gallery Image 6" />
+      <img class="image" src="img/7.png" draggable="false" alt="Gallery Image 7" />
+      <img class="image" src="img/8.jpg" draggable="false" alt="Gallery Image 8" />
+      <img class="image" src="img/9.jpg" draggable="false"alt="Gallery Image 9"  />
+      <img class="image" src="img/10.jpg" draggable="false"alt="Gallery Image 10"  />
+      <img class="image" src="img/11.jpg" draggable="false"alt="Gallery Image 11"  />
+      <img class="image" src="img/12.jpg" draggable="false"alt="Gallery Image 12"  />
+      <img class="image" src="img/13.jpg" draggable="false"alt="Gallery Image 13"  />
+      <img class="image" src="img/14.jpg" draggable="false"alt="Gallery Image 14"  />
+      <img class="image" src="img/15.jpg" draggable="false"alt="Gallery Image 15"  />
+      <img class="image" src="img/16.jpg" draggable="false"alt="Gallery Image 16"  />
+      <img class="image" src="img/17.jpg" draggable="false" alt="Gallery Image 17" />
+      <img class="image" src="img/18.jpg" draggable="false"alt="Gallery Image 18" />
+      <img class="image" src="img/19.jpg" draggable="false" alt="Gallery Image 19" />
+      <img class="image" src="img/20.jpg" draggable="false"alt="Gallery Image 20"  />
+      <img class="image" src="img/21.jpg" draggable="false"alt="Gallery Image 21"  />
+      <img class="image" src="img/22.jpg" draggable="false"alt="Gallery Image 22"  />
+      <img class="image" src="img/23.jpg" draggable="false" alt="Gallery Image 23" />
+      <img class="image" src="img/24.jpg" draggable="false" alt="Gallery Image 24" />
+      <img class="image" src="img/25.jpg" draggable="false" alt="Gallery Image 25" />
+      <img class="image" src="img/26.jpg" draggable="false" alt="Gallery Image 26" />
+      <img class="image" src="img/27.jpg" draggable="false"alt="Gallery Image 27"  />
+      <img class="image" src="img/28.jpg" draggable="false"alt="Gallery Image 28"  />
+      <img class="image" src="img/29.jpg" draggable="false" alt="Gallery Image 29" />
+      <img class="image" src="img/30.jpg" draggable="false"alt="Gallery Image 30"  />
+      <img class="image" src="img/31.jpg" draggable="false" alt="Gallery Image 31" />
+      <img class="image" src="img/32.jpg" draggable="false" alt="Gallery Image 32" />
+      <img class="image" src="img/33.jpg" draggable="false" alt="Gallery Image 33" />
+      <img class="image" src="img/34.jpg" draggable="false" alt="Gallery Image 34" />
+      <img class="image" src="img/35.jpg" draggable="false" alt="Gallery Image 35" />
+      <img class="image" src="img/36.jpg" draggable="false" alt="Gallery Image 36" />
+      <img class="image" src="img/37.jpg" draggable="false" alt="Gallery Image 37" />
+      <img class="image" src="img/38.jpg" draggable="false" alt="Gallery Image 38" />
+      <img class="image" src="img/39.jpg" draggable="false" alt="Gallery Image 39" />
+      <img class="image" src="img/40.jpg" draggable="false"alt="Gallery Image 40"  />
+      <img class="image" src="img/41.jpg" draggable="false"alt="Gallery Image 41"  />
+      <img class="image" src="img/42.jpg" draggable="false" alt="Gallery Image 42" />
+      <img class="image" src="img/43.jpg" draggable="false" alt="Gallery Image 43" />
+      <img class="image" src="img/44.jpg" draggable="false" alt="Gallery Image 44" />
+      <img class="image" src="img/45.jpg" draggable="false" alt="Gallery Image 45" />
+      <img class="image" src="img/4.jpg" draggable="false" alt="Gallery Image 4" />
+      
+    </div>
+
+    <button class="arrow arrow-left">⬅</button>
+    <button class="arrow arrow-right">➡</button>
+
+    
+    <div id="zoom-container" class="zoomed" style="display:none;">
+      <span class="close-button">&times;</span> 
+      <img id="zoomed-image" src="" />
+  </div>
+ 
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Résine Maroc. Tous droits réservés.</p>
+      <div class="contact-info">
+        <p>Contactez-nous: +212 ____________ | <a href="mailto:resinemaroc9@gmail.com">resinmaroc9@gmail.com</a></p>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/resinmaroc">
+          <img src="instagram-icon.png" alt="Instagram">
+          <span>@resinemaroc</span>
+        </a>
+       
+      </div>
+    </div>
+  </footer>
+  <script>
+    const track = document.getElementById("image-track");
+    const images = track.getElementsByClassName("image");
+    let zoomedImageElement = null;
+    let isZoomed = false;
+    let currentIndex = 0;
+
+    const updateZoomedImage = () => {
+        if (zoomedImageElement) {
+            zoomedImageElement.src = images[currentIndex].src;
+        }
+    };
+
+  
+    document.querySelectorAll(".image").forEach((image, index) => {
+        image.addEventListener('click', () => {
+            currentIndex = index; 
+
+           
+            const zoomed = document.createElement('div');
+            zoomed.classList.add('zoomed');
+
+           
+            zoomedImageElement = document.createElement('img');
+            zoomedImageElement.src = image.src;
+            zoomed.appendChild(zoomedImageElement);
+
+          
+            const closeButton = document.createElement('span');
+            closeButton.classList.add('close-button');
+            closeButton.innerHTML = '&times;';
+            zoomed.appendChild(closeButton);
+
+            document.body.appendChild(zoomed);
+            document.body.style.overflow = "hidden"; 
+            isZoomed = true;
+
+            
+            closeButton.addEventListener('click', () => {
+                zoomed.remove();
+                document.body.style.overflow = "auto";  
+                isZoomed = false;
+                zoomedImageElement = null;  
+            });
+
+            
+            zoomed.addEventListener("click", (e) => {
+                if (e.target !== zoomedImageElement) {
+                    zoomed.remove();
+                    document.body.style.overflow = "auto";
+                    isZoomed = false;
+                    zoomedImageElement = null;
+                }
+            });
+        });
+    });
+
+
+    document.querySelector('.arrow-left').addEventListener('click', () => {
+        currentIndex = (currentIndex === 0) ? images.length - 1 : currentIndex - 1;
+        if (isZoomed) {
+            updateZoomedImage(); 
+        } else {
+            showImage(currentIndex);  
+        }
+    });
+
+    document.querySelector('.arrow-right').addEventListener('click', () => {
+        currentIndex = (currentIndex === images.length - 1) ? 0 : currentIndex + 1;
+        if (isZoomed) {
+            updateZoomedImage();  
+        } else {
+            showImage(currentIndex);  
+        }
+    });
+
+    
+    const showImage = (index) => {
+        currentIndex = index;
+        const offset = currentIndex * -100 / images.length;
+        track.style.transform = `translate(${offset}%, -50%)`;
+    };
+</script>
+
+
+
+    
+
+</body>
+</html>

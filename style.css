@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #D6D6D6;
+    color: #333;
+    line-height: 1.6;
+}
+header {
+    background-color: #f9f9f9;
+    width: 100%;
+    position: fixed;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+.nav-link {
+    color: #173c61;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: #2086e4;
+}
+section {
+    padding: 100px 100px; /* Espacement légèrement réduit */
+}
+.main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4F4F51 0%, #2C2B30 100%);
+}
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    width: 90%;
+    margin: 0 auto;
+}
+.about-text {
+    flex: 1;
+    text-align: left;
+}
+.about-text h1 {
+    color: #F58F7C;
+    font-size: 2.5em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.about-text h2 {
+    color: #F2C4CE;
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+.intro-text {
+    color: #fff;
+    font-size: 1.1em;
+    margin: 20px 0;
+}
+.main-btn {
+    color: #D6D6D6;
+    background-color: #F58F7C;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+.main-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+.title {
+    text-align: center;
+    color: #2C2B30;
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+.content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.project-card {
+    background-color: #fff;
+    border-radius: 10px;
+    width: 300px;
+    margin: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+}
+.project-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.project-info {
+    padding: 15px;
+}
+.project-category {
+    color: #777;
+    font-size: 0.9em;
+}
+.project-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+.project-title span {
+    font-weight: 600;
+    color: #333;
+}
+.more-details {
+    color: #3a6cf4;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+.contact .card {
+    background-color: #fff;
+    width: 250px;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+.contact .icon {
+    color: #F58F7C;
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+.contact .info h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+.contact .info p {
+    color: #555;
+    font-size: 1.1em;
+    word-break: break-all;
+}
+.footer {
+    background-color: #2c3e50;
+    color: #D6D6D6;
+    padding: 20px;
+    text-align: center;
+}
+.footer-title {
+    font-size: 1.1em;
+}
+/* Style pour la section expérience */
+.experience-card {
+    background-color: #fff;
+    width: 80%;
+    max-width: 600px;
+    padding: 30px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.experience-card h3 {
+    color: #3a6cf4;
+    margin-bottom: 10px;
+}
+.proof-img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 5px;
+    margin: 15px auto;
+    display: block;
+    border: 1px solid #ddd;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    header, section {
+        padding: 20px;
+    }
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .navigation {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
